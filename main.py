@@ -27,16 +27,6 @@ screen.onkey(snake.right,"Right")
 
 game_is_on = True
 
-# def ask_to_restart_game():
-#     permission_ans = input("Do you want to play again?").lower()
-#     if permission_ans == "yes":
-#         scoreboard.reset_score()
-#         snake.reset_snake()
-#     else:
-#         game_is_on = False
-#         winsound.PlaySound(GAME_OVER_SOUND, winsound.SND_ASYNC)
-#         scoreboard.game_over()
-
 while game_is_on:
     screen.update()
     time.sleep(0.1)
@@ -54,7 +44,6 @@ while game_is_on:
         scoreboard.reset_score()
         snake.reset_snake()
 
-    # ANGELA's method
     # Detect collision with head of snake
     for segment in snake.segments[1:]:
        if snake.head.distance(segment)< 10:
@@ -62,10 +51,3 @@ while game_is_on:
            snake.reset_snake()
 
 screen.exitonclick()
-
-
-# My method
-# if snake.head.position() == snake.segments.position:
-#     game_is_on = False
-#     winsound.PlaySound(GAME_OVER_SOUND, winsound.SND_ASYNC)
-#     scoreboard.game_over()
